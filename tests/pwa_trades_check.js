@@ -48,7 +48,7 @@ const OUT = process.env.OUT || '/tmp/trade-shots'; fs.mkdirSync(OUT, { recursive
     await page.click('[data-f="chamber:Senate"]'); await page.click('[data-f="side:buy"]'); ok(`[${scheme}] Buys filter`, await page.$$eval('#trade-list .tr-side', e => e.length > 0 && e.every(x => x.textContent === 'Buy')));
     await page.click('[data-f="side:buy"]'); await page.click('[data-f="side:sell"]'); ok(`[${scheme}] Sells filter`, await page.$$eval('#trade-list .tr-side', e => e.length > 0 && e.every(x => x.textContent.startsWith('Sell'))));
     const links = await page.$$eval('a.linkbtn', as => as.map(a => a.href));
-    ok(`[${scheme}] link-out hub: Capitol Trades, Quiver, Unusual Whales, House, Senate`, ['capitoltrades.com', 'quiverquant.com/congresstrading', 'unusualwhales.com/politics', 'disclosures-clerk.house.gov', 'efdsearch.senate.gov'].every(h => links.some(l => l.includes(h))), links.length);
+    ok(`[${scheme}] link-out hub: guide, Capitol Trades, Quiver, Unusual Whales, House, Senate`, ['reddit.com/r/TrumpsTrades', 'capitoltrades.com', 'quiverquant.com/congresstrading', 'unusualwhales.com/politics', 'disclosures-clerk.house.gov', 'efdsearch.senate.gov'].every(h => links.some(l => l.includes(h))), links.length);
     ok(`[${scheme}] no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     ok(`[${scheme}] no console errors / no external requests`, errs.length === 0 && ext.length === 0, errs.concat(ext).join(' | '));
     await ctx.close();
@@ -56,7 +56,7 @@ const OUT = process.env.OUT || '/tmp/trade-shots'; fs.mkdirSync(OUT, { recursive
   // trades.json unreachable -> clear message, link hub still there, no crash
   let t = await mk('light', route => route.request().url().endsWith('/trades.json') ? route.fulfill({ status: 500, body: '' }) : route.continue());
   await t.page.goto(base + '#/trades'); await t.page.waitForSelector('a.linkbtn');
-  ok('trades.json failure: message + link hub, no fake data', (await t.page.textContent('#trades')).includes('Could not load the trades list') && (await t.page.$$('#trade-list .card')).length === 0 && (await t.page.$$('a.linkbtn')).length === 5);
+  ok('trades.json failure: message + link hub, no fake data', (await t.page.textContent('#trades')).includes('Could not load the trades list') && (await t.page.$$('#trade-list .card')).length === 0 && (await t.page.$$('a.linkbtn')).length === 6);
   await t.ctx.close();
   // malformed file rejected
   t = await mk('light', route => route.request().url().endsWith('/trades.json') ? route.fulfill({ contentType: 'application/json', body: '{"schema":2,"trades":[]}' }) : route.continue());

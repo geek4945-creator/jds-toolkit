@@ -30,6 +30,7 @@ import java.util.TimeZone
 
 /** Outside sites we only link to (never fetch): they block bots and have their own terms. */
 val TRADE_LINKS = listOf(
+    Triple("Beginner's Guide to Copy-Trading Politicians", "https://www.reddit.com/r/TrumpsTrades/comments/1y7uy3t/an_absolute_beginners_guide_to_copytrading/", "Community how-to from r/TrumpsTrades. Not financial advice"),
     Triple("Capitol Trades", "https://www.capitoltrades.com/", "Browse by politician, company and date"),
     Triple("Quiver Quantitative: Congress Trading", "https://www.quiverquant.com/congresstrading/", "Charts of reported trades; some features paid"),
     Triple("Unusual Whales: Politician Trading", "https://unusualwhales.com/politics", "Trades by politician; some data paid"),
@@ -84,6 +85,7 @@ fun TradesScreen(store: TradesStore) {
                         "This is information, not investment advice, and a trade appearing here does not say why it was made.")
                     Text("Filings can be made up to 45 days after a trade, so recent trades may be missing. Amounts are ranges, not exact values.",
                         fontWeight = FontWeight.Medium)
+                    Text("How to use this: a community beginner's guide to following disclosed politician trades is under More places to look, below. It is not financial advice.")
                     val d = data
                     if (d != null) {
                         Text("List refreshed ${formatStamp(d.generated)} \u00B7 latest filing ${d.latestFiling} \u00B7 last ${d.windowDays} days \u00B7 ${d.trades.size} trades",

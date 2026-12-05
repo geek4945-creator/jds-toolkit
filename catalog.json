@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "items": [
   {
    "id": "ai-art-tokyo-en",
@@ -4850,6 +4850,24 @@
    "added": "2026-10-16"
   },
   {
+   "id": "reddit-com-r-trumpstrades-comments-1y7uy3t-an-absolute-beginners-guide-to-copytr",
+   "name": "Beginner's Guide to Copy-Trading Politicians",
+   "url": "https://www.reddit.com/r/TrumpsTrades/comments/1y7uy3t/an_absolute_beginners_guide_to_copytrading/",
+   "host": "reddit.com",
+   "description": "Community guide from r/TrumpsTrades on following disclosed stock trades. Members of Congress, the President and the Vice President must report their trades. The post's charts claim Congress's delay-adjusted returns were +123% over 3 years versus +66% for the S&P 500. Filters it suggests: returns above the S&P 500, a portfolio over $1M, and a small gap between total and delay-adjusted returns; look for overlaps with news or government actions, and skip politicians who file buys and sells on the same day. Community guide, not financial advice.",
+   "category": "money",
+   "tags": [],
+   "sources": [
+    {
+     "title": "An absolute beginner's guide to copy-trading politicians",
+     "date": "2026-12-05",
+     "url": "https://www.reddit.com/r/TrumpsTrades/comments/1y7uy3t/an_absolute_beginners_guide_to_copytrading/"
+    }
+   ],
+   "addedVersion": 7,
+   "added": "2026-12-05"
+  },
+  {
    "id": "app-capitoltrades-com",
    "name": "Capitol Trades",
    "url": "https://www.capitoltrades.com/",
@@ -7399,8 +7417,8 @@
    "toolsFound": 1
   }
  ],
- "date": "2026-11-03",
- "itemCount": 335,
+ "date": "2026-12-05",
+ "itemCount": 336,
  "schema": 1,
  "title": "JD's Toolkit catalog",
  "source": "https://www.mattymctech.com",

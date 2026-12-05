@@ -444,6 +444,7 @@
 
   /* ---------- Politician Trades digest (static trades.json built nightly from public STOCK Act filings) ---------- */
   var TRADE_LINKS = [
+    ['Beginner\'s Guide to Copy-Trading Politicians', 'https://www.reddit.com/r/TrumpsTrades/comments/1y7uy3t/an_absolute_beginners_guide_to_copytrading/', 'Community how-to from r/TrumpsTrades. Not financial advice'],
     ['Capitol Trades', 'https://www.capitoltrades.com/', 'Browse by politician, company and date'],
     ['Quiver Quantitative: Congress Trading', 'https://www.quiverquant.com/congresstrading/', 'Charts of reported trades; some features paid'],
     ['Unusual Whales: Politician Trading', 'https://unusualwhales.com/politics', 'Trades by politician; some data paid'],
@@ -500,6 +501,7 @@
       head.appendChild(h('h3', { text: 'Politician Trades' }));
       head.appendChild(h('p', { text: 'Stock trades that U.S. House members and senators have reported in public STOCK Act disclosures, shown as filed. This is information, not investment advice, and a trade appearing here does not say why it was made.' }));
       head.appendChild(h('p', { class: 'strong', id: 'trades-delay', text: 'Filings can be made up to 45 days after a trade, so recent trades may be missing. Amounts are ranges, not exact values.' }));
+      head.appendChild(h('p', { id: 'trades-howto', text: 'How to use this: a community beginner\'s guide to following disclosed politician trades is under More places to look, below. It is not financial advice.' }));
       var d = tradesData;
       if (d) {
         var latest = d.trades.reduce(function (m, t) { return t.fd > m ? t.fd : m; }, '');
